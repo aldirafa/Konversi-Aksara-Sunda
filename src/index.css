@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/noto-sans-sundanese/400.css";
+@import "@fontsource/noto-sans-sundanese/700.css";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sunda: "Noto Sans Sundanese", "Plus Jakarta Sans Variable", sans-serif;
+
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+}
+
+:root {
+  --paper: #f4eee2;
+  --card: #fffcf6;
+  --ink: #23292b;
+  --muted: #7a776e;
+  --line: #e4dccb;
+  --accent: #b5532b;
+  --accent-soft: #f6e3d6;
+  --teal: #1e6461;
+  --teal-soft: #dcebe8;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121517;
+    --card: #1b1f22;
+    --ink: #ede6d8;
+    --muted: #8d8a82;
+    --line: #2c3236;
+    --accent: #e48a5f;
+    --accent-soft: #3a2a22;
+    --teal: #6cc2b8;
+    --teal-soft: #1c3533;
+    color-scheme: dark;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Latar bermotif halus: titik-titik seperti anyaman */
+.bg-weave {
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--ink) 9%, transparent) 1px, transparent 0),
+    radial-gradient(1200px 600px at 100% -10%, color-mix(in oklab, var(--teal) 14%, transparent), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, color-mix(in oklab, var(--accent) 12%, transparent), transparent 60%);
+  background-size: 22px 22px, auto, auto;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-toast {
+  animation: toast-in 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
