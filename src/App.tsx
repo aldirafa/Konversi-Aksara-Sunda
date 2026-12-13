@@ -220,9 +220,8 @@ export default function App() {
         <div
           key={toast.id}
           role="status"
-          className={`animate-toast fixed bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-white shadow-xl ${
-            toast.tone === "ok" ? "bg-teal-700 dark:bg-teal-600" : "bg-red-600"
-          }`}
+          className={`animate-toast fixed bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-white shadow-xl ${toast.tone === "ok" ? "bg-teal-700 dark:bg-teal-600" : "bg-red-600"
+            }`}
         >
           {toast.tone === "ok" ? <IconCheck /> : <IconAlert />}
           {toast.message}
@@ -329,7 +328,7 @@ function Svg({ children }: { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="size-[18px]"
+      className="size-4.5"
       fill="none"
       stroke="currentColor"
       strokeWidth={2}
