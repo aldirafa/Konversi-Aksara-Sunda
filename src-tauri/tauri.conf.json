@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Aksara Sunda",
-  "version": "0.1.0",
+  "version": "../package.json",
   "identifier": "id.thesettlement.sundaconv",
   "build": {
     "beforeDevCommand": "bun run dev",
@@ -21,7 +21,26 @@
       }
     ],
     "security": {
-      "csp": null
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "font-src": "'self' data:",
+        "img-src": "'self' data: blob:",
+        "connect-src": "ipc: http://ipc.localhost",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'"
+      },
+      "devCsp": {
+        "default-src": "'self'",
+        "script-src": "'self' 'unsafe-inline'",
+        "style-src": "'self' 'unsafe-inline'",
+        "font-src": "'self' data:",
+        "img-src": "'self' data: blob:",
+        "connect-src": "'self' ipc: http://ipc.localhost ws://localhost:1420 ws://localhost:1421",
+        "object-src": "'none'"
+      }
     }
   },
   "bundle": {
@@ -33,6 +52,14 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "publisher": "Aldian Hudaya",
+    "copyright": "© 2026 Aldian Hudaya. GPL-3.0-or-later.",
+    "category": "Utility",
+    "shortDescription": "Konversi aksara Latin ⇄ Aksara Sunda, offline",
+    "longDescription": "Aplikasi desktop offline untuk mengonversi tulisan Latin ke Aksara Sunda (Unicode) dan sebaliknya secara langsung saat mengetik, lengkap dengan salin teks dan salin sebagai gambar.",
+    "homepage": "https://github.com/aldirafa/Konversi-Aksara-Sunda",
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../LICENSE"
   }
 }
