@@ -2,6 +2,13 @@
   "name": "sunda-conv",
   "private": true,
   "version": "0.1.0",
+  "description": "Konversi aksara Latin ⇄ Aksara Sunda, offline",
+  "author": "Aldian Hudaya <oichidan@gmail.com>",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aldirafa/Konversi-Aksara-Sunda.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -15,7 +22,6 @@
     "@fontsource/noto-sans-sundanese": "^5.3.1",
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-clipboard-manager": "^2.5.0",
-    "@tauri-apps/plugin-opener": "^2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
