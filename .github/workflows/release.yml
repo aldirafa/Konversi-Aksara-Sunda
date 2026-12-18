@@ -1,0 +1,86 @@
+name: Release
+
+# Push tag versi (mis. `v0.2.0`) atau buat Release baru di GitHub dengan tag itu.
+# Workflow ini mem-build aplikasi untuk Windows, macOS, dan Linux, lalu
+# mengunggah installer-nya ke GitHub Release dengan nama tag yang sama.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  check-version:
+    name: Cek versi tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag harus sama dengan versi di package.json
+        run: |
+          PKG="v$(jq -r .version package.json)"
+          if [ "$PKG" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME tidak sama dengan versi package.json ($PKG). Naikkan versi di package.json dulu."
+            exit 1
+          fi
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: check-version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            platform: windows-latest
+            args: ""
+          - name: macOS (Apple Silicon)
+            platform: macos-latest
+            args: "--target aarch64-apple-darwin"
+          - name: macOS (Intel)
+            platform: macos-latest
+            args: "--target x86_64-apple-darwin"
+          - name: Linux
+            platform: ubuntu-22.04
+            args: ""
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dependensi sistem (Linux)
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun test
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "Aksara Sunda ${{ github.ref_name }}"
+          releaseBody: |
+            Unduh installer sesuai sistem operasi kamu di bagian **Assets** di bawah.
+
+            | Sistem | File |
+            | --- | --- |
+            | Windows | `*_x64-setup.exe` (disarankan) atau `*_x64_en-US.msi` |
+            | macOS (Apple Silicon, M1 ke atas) | `*_aarch64.dmg` |
+            | macOS (Intel) | `*_x64.dmg` |
+            | Linux | `*.AppImage`, `*.deb` (Debian/Ubuntu), atau `*.rpm` (Fedora) |
+
+            Aplikasi belum ditandatangani (code signing), jadi Windows SmartScreen dan macOS Gatekeeper akan memberi peringatan saat pertama dibuka. Caranya ada di [wiki: Unduh & Instal](https://github.com/${{ github.repository }}/wiki/Unduh-dan-Instal).
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}
