@@ -1,7 +1,7 @@
 {
   "name": "sunda-conv",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Konversi aksara Latin ⇄ Aksara Sunda, offline",
   "author": "Aldian Hudaya <oichidan@gmail.com>",
   "license": "GPL-3.0-or-later",

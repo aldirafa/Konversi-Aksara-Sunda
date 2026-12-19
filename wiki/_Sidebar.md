@@ -2,6 +2,7 @@
 
 - [Unduh & Instal](Unduh-dan-Instal)
 - [Cara Pakai](Cara-Pakai)
+- [Terjemah i18n](Terjemah-i18n)
 - [Aturan Konversi](Aturan-Konversi)
 - [Pengembangan](Pengembangan)
 
