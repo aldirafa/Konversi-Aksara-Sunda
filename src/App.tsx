@@ -9,7 +9,7 @@ export type Notify = (message: string, tone?: Toast["tone"]) => void;
 type Tab = "convert" | "translate";
 const TABS: { id: Tab; label: string; hint: string }[] = [
   { id: "convert", label: "Konversi", hint: "Konversi Latin ⇄ Aksara Sunda, langsung saat mengetik." },
-  { id: "translate", label: "Terjemah i18n", hint: "Terjemahkan file JSON, XML, YAML, dan lainnya ke bahasa Sunda." },
+  { id: "translate", label: "Terjemah i18n", hint: "Terjemahkan file JSON, XML, YAML, dan lainnya ke bahasa Sunda (eksperimental)." },
 ];
 const TAB_KEY = "aksara:tab";
 

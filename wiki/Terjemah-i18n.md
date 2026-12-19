@@ -1,5 +1,7 @@
 # Terjemah i18n
 
+> **Eksperimental.** Fitur ini baru di v0.2.0 dan belum diuji dengan API key Claude sungguhan. Kalau kamu mencobanya, berhasil atau gagal, tolong ceritakan di [Issues](https://github.com/aldirafa/Konversi-Aksara-Sunda/issues): OS, format file, model, dan pesan galat (jangan sertakan API key-mu).
+
 Halaman **Terjemah i18n** menerjemahkan file lokalisasi aplikasi ke bahasa Sunda. Hanya **nilai** yang diterjemahkan. Kunci, urutan, komentar, dan struktur file tidak diubah, jadi hasilnya bisa langsung dipakai di proyekmu.
 
 Penerjemahnya adalah [Claude](https://www.anthropic.com/claude) dari Anthropic, lewat Claude API. Fitur ini butuh koneksi internet dan API key milikmu sendiri.

@@ -30,7 +30,7 @@ Sejak v0.2.0 ada juga halaman **Terjemah i18n** untuk developer: unggah file ter
 - **Tombol é (curek)** untuk membedakan *é* (taling) dari *e* (pepet) tanpa perlu keyboard khusus.
 - **Ukuran huruf** bisa diatur (`Ctrl`/`⌘` + `=` `-` `0`). Teks terakhir tersimpan otomatis.
 - **Angka Sunda** diapit `|…|` sesuai kaidah, misalnya `2026` → `|᮲᮰᮲᮶|`.
-- **Terjemah i18n** *(baru di v0.2.0)*. Terjemahkan file lokalisasi aplikasi ke bahasa Sunda (lemes atau loma). Hanya nilainya yang diterjemahkan; kunci, placeholder seperti `{name}` dan `%d`, tag HTML, dan struktur file tetap utuh. Hasilnya bisa disunting per baris, lalu disimpan sebagai `su` (Latin), `su-Sund` (aksara Sunda), atau keduanya. Fitur ini butuh internet dan [API key Claude](https://github.com/aldirafa/Konversi-Aksara-Sunda/wiki/Terjemah-i18n) milikmu sendiri.
+- **Terjemah i18n** *(baru di v0.2.0, eksperimental)*. Terjemahkan file lokalisasi aplikasi ke bahasa Sunda (lemes atau loma). Hanya nilainya yang diterjemahkan; kunci, placeholder seperti `{name}` dan `%d`, tag HTML, dan struktur file tetap utuh. Hasilnya bisa disunting per baris, lalu disimpan sebagai `su` (Latin), `su-Sund` (aksara Sunda), atau keduanya. Fitur ini butuh internet dan [API key Claude](https://github.com/aldirafa/Konversi-Aksara-Sunda/wiki/Terjemah-i18n) milikmu sendiri. Fitur ini belum diuji dengan API key sungguhan; kalau kamu mencobanya, ceritakan hasilnya di [Issues](https://github.com/aldirafa/Konversi-Aksara-Sunda/issues).
 - **Mode gelap** mengikuti sistem operasi.
 - Ringan: dibangun dengan [Tauri](https://tauri.app), bukan Electron.
 
