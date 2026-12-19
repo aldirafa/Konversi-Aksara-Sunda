@@ -19,7 +19,9 @@
   </picture>
 </p>
 
-**Aksara Sunda** adalah aplikasi desktop untuk mengubah tulisan Latin menjadi [aksara Sunda](https://id.wikipedia.org/wiki/Aksara_Sunda_Baku) (Unicode) dan sebaliknya. Hasilnya muncul langsung saat kamu mengetik, di kotak mana pun. Aplikasi ini sepenuhnya offline: font sudah dibawa di dalam aplikasi dan tidak ada data yang dikirim ke internet.
+**Aksara Sunda** adalah aplikasi desktop untuk mengubah tulisan Latin menjadi [aksara Sunda](https://id.wikipedia.org/wiki/Aksara_Sunda_Baku) (Unicode) dan sebaliknya. Hasilnya muncul langsung saat kamu mengetik, di kotak mana pun. Konversinya sepenuhnya offline: font sudah dibawa di dalam aplikasi dan tidak ada teks yang dikirim ke internet.
+
+Sejak v0.2.0 ada juga halaman **Terjemah i18n** untuk developer: unggah file terjemahan aplikasi (JSON, strings.xml, XLIFF, .resx, YAML, .properties, .po), terjemahkan nilainya ke bahasa Sunda dengan Claude API, lalu simpan file siap pakai dalam huruf Latin, aksara Sunda, atau keduanya.
 
 ## Fitur
 
@@ -28,6 +30,7 @@
 - **Tombol é (curek)** untuk membedakan *é* (taling) dari *e* (pepet) tanpa perlu keyboard khusus.
 - **Ukuran huruf** bisa diatur (`Ctrl`/`⌘` + `=` `-` `0`). Teks terakhir tersimpan otomatis.
 - **Angka Sunda** diapit `|…|` sesuai kaidah, misalnya `2026` → `|᮲᮰᮲᮶|`.
+- **Terjemah i18n** *(baru di v0.2.0, eksperimental)*. Terjemahkan file lokalisasi aplikasi ke bahasa Sunda (lemes atau loma). Hanya nilainya yang diterjemahkan; kunci, placeholder seperti `{name}` dan `%d`, tag HTML, dan struktur file tetap utuh. Hasilnya bisa disunting per baris, lalu disimpan sebagai `su` (Latin), `su-Sund` (aksara Sunda), atau keduanya. Fitur ini butuh internet dan [API key Claude](https://github.com/aldirafa/Konversi-Aksara-Sunda/wiki/Terjemah-i18n) milikmu sendiri. Sudah punya file terjemahan Sunda dalam huruf Latin? Mode **Transliterasi** membuat versi aksara Sundanya (`su-Sund`) langsung di perangkat, tanpa internet dan tanpa API key. Penerjemahan dengan Claude belum diuji dengan API key sungguhan; kalau kamu mencobanya, ceritakan hasilnya di [Issues](https://github.com/aldirafa/Konversi-Aksara-Sunda/issues).
 - **Mode gelap** mengikuti sistem operasi.
 - Ringan: dibangun dengan [Tauri](https://tauri.app), bukan Electron.
 

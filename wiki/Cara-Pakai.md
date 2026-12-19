@@ -1,6 +1,8 @@
 # Cara Pakai
 
-Jendela aplikasi punya dua kotak: **Latin** di kiri dan **Aksara Sunda** di kanan. Keduanya saling terhubung: ketik di salah satu kotak, kotak lainnya langsung ikut berubah.
+Aplikasi punya dua halaman yang bisa dipilih di kanan atas: **Konversi** (dijelaskan di halaman ini) dan **[Terjemah i18n](Terjemah-i18n)**.
+
+Halaman Konversi punya dua kotak: **Latin** di kiri dan **Aksara Sunda** di kanan. Keduanya saling terhubung: ketik di salah satu kotak, kotak lainnya langsung ikut berubah.
 
 ## Tombol di toolbar
 
@@ -25,7 +27,7 @@ Jendela aplikasi punya dua kotak: **Latin** di kiri dan **Aksara Sunda** di kana
 ## Hal yang perlu diketahui
 
 - **Tersimpan otomatis.** Teks terakhir dan ukuran huruf disimpan di komputer kamu dan muncul lagi saat aplikasi dibuka.
-- **Sepenuhnya offline.** Tidak ada data yang dikirim ke internet. Font aksara Sunda sudah dibawa di dalam aplikasi.
+- **Sepenuhnya offline.** Konversi tidak mengirim data apa pun ke internet. (Hanya halaman Terjemah i18n yang memakai internet.) Font aksara Sunda sudah dibawa di dalam aplikasi.
 - **Huruf kapital diabaikan.** Aksara Sunda tidak mengenal huruf besar, jadi konversi dari aksara Sunda ke Latin selalu menghasilkan huruf kecil.
 - **Mode gelap** mengikuti pengaturan sistem operasi.
 - Untuk menempelkan **teks** aksara Sunda di aplikasi lain, perangkat penerima perlu font yang mendukung aksara Sunda (misalnya [Noto Sans Sundanese](https://fonts.google.com/noto/specimen/Noto+Sans+Sundanese)). Kalau tidak yakin, pakai **Salin sebagai Gambar**.

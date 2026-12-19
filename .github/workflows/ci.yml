@@ -41,3 +41,5 @@ jobs:
           workspaces: src-tauri -> target
       - run: cargo check --locked
         working-directory: src-tauri
+      - run: cargo test --locked
+        working-directory: src-tauri
