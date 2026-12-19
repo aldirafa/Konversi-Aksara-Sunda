@@ -67,6 +67,9 @@ describe("deteksi format", () => {
     expect(outputFileName("resx", "su-Sund", "Resources.resx")).toBe("Resources.su-Sund.resx");
     expect(outputFileName("po", "su", "id.po")).toBe("su.po");
     expect(outputFileName("android", "su")).toBe("strings.xml");
+    expect(outputFileName("json", "su-Sund", "su.json")).toBe("su-Sund.json");
+    expect(outputFileName("json", "su-Sund", "messages.su.json")).toBe("messages.su-Sund.json");
+    expect(outputFileName("yaml", "su", "en.yml")).toBe("su.yml");
   });
 });
 

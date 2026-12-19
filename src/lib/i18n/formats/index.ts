@@ -72,6 +72,8 @@ export function outputFileName(format: FormatId, locale: string, original?: stri
   const base = original ? original.replace(/\.[^.]+$/, "") : "translation";
   // Buang kode bahasa sumber yang sudah ada di nama (messages.en.json -> messages).
   const stem = base.replace(/[._-](?:[a-z]{2,3})(?:[-_][A-Za-z]{2,4})?$/, "");
+  // Nama file yang hanya berupa kode bahasa (en.json, su.json) -> su-Sund.json.
+  if (/^[a-z]{2,3}(?:[-_][A-Za-z]{2,4})?$/.test(base)) return `${locale}.${ext}`;
   return `${stem || base}.${locale}.${ext}`;
 }
 

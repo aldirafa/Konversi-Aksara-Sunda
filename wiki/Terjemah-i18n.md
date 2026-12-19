@@ -34,6 +34,16 @@ Format ditebak dari nama file dan isinya. Kalau salah, pilih format yang benar d
 
 String yang belum diterjemahkan akan memakai teks sumbernya di file hasil.
 
+## Mode Transliterasi (tanpa internet)
+
+Kalau file kamu **sudah berbahasa Sunda dalam huruf Latin** (mis. `su.json`) dan kamu hanya butuh versi aksara Sundanya, pilih **Transliterasi** di kiri toolbar. Mode ini tidak memakai Claude, internet, atau API key.
+
+1. Pilih **Transliterasi**, lalu muat file Sunda Latin-mu.
+2. Tabel menampilkan teks Latin dan hasil aksara Sundanya. Klik sel Latin untuk membetulkan ejaan (mis. *e* pepet vs *é* taling); kolom aksara ikut berubah.
+3. Pilih **Aksara Sunda** untuk satu file `su-Sund`, atau **Keduanya** untuk menyimpan juga versi Latin yang sudah kamu sunting.
+
+Contoh nama hasil: `su.json` → `su-Sund.json`, `messages.su.json` → `messages.su-Sund.json`. Placeholder, tag HTML, dan URL tetap dalam huruf Latin. Aturan konversinya sama dengan halaman Konversi; lihat [Aturan Konversi](Aturan-Konversi).
+
 ## Placeholder dan peringatan
 
 Placeholder seperti `{name}`, `{{count}}`, `%d`, `%1$s`, `${var}`, tag HTML, escape (`\n`), URL, dan alamat e-mail harus tetap sama. Kalau Claude menghilangkan atau menambah salah satunya, baris itu diberi **peringatan** berwarna oranye. Centang **Hanya yang bermasalah** untuk menyaring baris yang gagal atau berperingatan, lalu perbaiki manual.

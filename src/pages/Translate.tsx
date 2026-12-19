@@ -55,6 +55,7 @@ const LANGUAGES = [
 
 type Register = "lemes" | "loma";
 type Output = "latin" | "aksara" | "both";
+type Mode = "translate" | "transliterate";
 
 const LOCALE = { latin: "su", aksara: "su-Sund" } as const;
 const CONSOLE_URL = "https://console.anthropic.com/settings/keys";
@@ -69,6 +70,7 @@ const STORAGE = {
   register: "aksara:tr-register",
   model: "aksara:tr-model",
   output: "aksara:tr-output",
+  mode: "aksara:tr-mode",
 } as const;
 
 function useStored<T extends string>(key: string, allowed: readonly T[], fallback: T) {
@@ -106,6 +108,11 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
   const [register, setRegister] = useStored<Register>(STORAGE.register, ["lemes", "loma"], "lemes");
   const [model, setModel] = useStored<ModelId>(STORAGE.model, MODELS.map((m) => m.id), "claude-opus-5-5");
   const [output, setOutput] = useStored<Output>(STORAGE.output, ["latin", "aksara", "both"], "latin");
+  const [mode, setMode] = useStored<Mode>(STORAGE.mode, ["translate", "transliterate"], "translate");
+  /** Mode transliterasi: file sudah berbahasa Sunda (Latin), cukup dibuat versi aksaranya. Tanpa internet. */
+  const translit = mode === "transliterate";
+  // Di mode transliterasi, "Latin" sama dengan file asli, jadi defaultnya aksara.
+  const effectiveOutput: Output = translit && output === "latin" ? "aksara" : output;
 
   // --- API key ---
   const [keyStatus, setKeyStatus] = useState<KeyStatus | null>(null);
@@ -185,20 +192,21 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
     let failed = 0;
     for (const e of entries) {
       const s = rows[e.id]?.state;
-      if (s === "done") done++;
+      if (s === "done" || translit) done++;
       else if (s === "error") failed++;
     }
     return { done, failed, todo: entries.length - done };
-  }, [entries, rows]);
+  }, [entries, rows, translit]);
 
   const translations = useMemo(() => {
     const map = new Map<string, string>();
     for (const e of entries) {
       const r = rows[e.id];
       if (r?.state === "done") map.set(e.id, r.text);
+      else if (translit) map.set(e.id, e.source);
     }
     return map;
-  }, [entries, rows]);
+  }, [entries, rows, translit]);
 
   // ------------------------------------------------------------------------
   // Menerjemahkan
@@ -323,7 +331,7 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
 
   const save = useCallback(async () => {
     if (!parsed) return;
-    const kinds: ("latin" | "aksara")[] = output === "both" ? ["latin", "aksara"] : [output];
+    const kinds: ("latin" | "aksara")[] = effectiveOutput === "both" ? ["latin", "aksara"] : [effectiveOutput];
     try {
       const saved: string[] = [];
       for (const kind of kinds) {
@@ -336,17 +344,17 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
     } catch (e) {
       notify(e instanceof Error ? e.message : String(e), "error");
     }
-  }, [parsed, output, source, render, notify]);
+  }, [parsed, effectiveOutput, source, render, notify]);
 
   const copy = useCallback(async () => {
-    if (output === "both") return;
+    if (effectiveOutput === "both") return;
     try {
-      await copyText(render(output));
+      await copyText(render(effectiveOutput));
       notify("Isi file disalin");
     } catch {
       notify("Gagal menyalin ke clipboard", "error");
     }
-  }, [output, render, notify]);
+  }, [effectiveOutput, render, notify]);
 
   // ------------------------------------------------------------------------
 
@@ -364,6 +372,26 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
         aria-label="Pengaturan terjemahan"
         className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-line bg-card/80 p-1.5 shadow-sm backdrop-blur"
       >
+        <Group label="Mode">
+          <Segmented
+            value={mode}
+            onChange={setMode}
+            disabled={running}
+            options={[
+              ["translate", "Terjemahkan", "Terjemahkan nilai ke bahasa Sunda dengan Claude API"],
+              ["transliterate", "Transliterasi", "File sudah berbahasa Sunda (Latin): buat versi aksara Sunda, tanpa internet"],
+            ]}
+          />
+        </Group>
+
+        <Divider />
+
+        {translit ? (
+          <p className="px-2 text-sm text-muted">
+            Teks Latin bahasa Sunda diubah ke aksara Sunda langsung di perangkat ini, tanpa internet dan tanpa API key.
+          </p>
+        ) : (
+        <>
         <Group label="Bahasa sumber">
           <Select label="Dari" value={lang} onChange={(v) => setLang(v as typeof lang)} disabled={running}>
             {LANGUAGES.map(([id, label]) => (
@@ -415,9 +443,12 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
           <span className={`size-2 rounded-full ${keyStatus?.configured ? "bg-teal" : "bg-accent"}`} />
         </ToolButton>
 
+        </>
+        )}
+
         <div className="flex-1" />
 
-        {running ? (
+        {translit ? null : running ? (
           <>
             <span className="px-2 text-sm text-muted tabular-nums" aria-live="polite">
               {progress.done}/{progress.total}
@@ -451,7 +482,7 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
         )}
       </nav>
 
-      {desktopOnly && (
+      {desktopOnly && !translit && (
         <Notice tone="info">
           Terjemahan butuh aplikasi desktop (API key disimpan di keychain sistem). Di browser kamu hanya bisa melihat isi
           file.
@@ -489,7 +520,7 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
               </Select>
               {parsed && (
                 <span className="text-xs text-muted tabular-nums">
-                  {entries.length} string · {counts.done} diterjemahkan
+                  {entries.length} string{!translit && ` · ${counts.done} diterjemahkan`}
                   {counts.failed > 0 && <span className="text-red-600 dark:text-red-400"> · {counts.failed} gagal</span>}
                   {issues.size > 0 && <span className="text-accent"> · {issues.size} peringatan</span>}
                 </span>
@@ -523,6 +554,7 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
             ) : (
               <EntryTable
                 entries={visible.slice(0, limit)}
+                translit={translit}
                 rows={rows}
                 issues={issues}
                 onEdit={editRow}
@@ -536,16 +568,24 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
             {parsed && (
               <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-2.5">
                 <Segmented
-                  value={output}
+                  value={effectiveOutput}
                   onChange={setOutput}
                   options={[
-                    ["latin", "Latin", `Bahasa Sunda huruf Latin (${LOCALE.latin})`],
+                    ...(translit
+                      ? []
+                      : [["latin", "Latin", `Bahasa Sunda huruf Latin (${LOCALE.latin})`] as [Output, string, string]]),
                     ["aksara", "Aksara Sunda", `Bahasa Sunda aksara Sunda (${LOCALE.aksara})`],
-                    ["both", "Keduanya", "Simpan dua file: Latin dan aksara Sunda"],
+                    [
+                      "both",
+                      "Keduanya",
+                      translit
+                        ? "Simpan dua file: Latin (dengan suntinganmu) dan aksara Sunda"
+                        : "Simpan dua file: Latin dan aksara Sunda",
+                    ],
                   ]}
                 />
                 <span className="truncate text-xs text-muted">
-                  {(output === "both" ? (["latin", "aksara"] as const) : [output]).map((k) =>
+                  {(effectiveOutput === "both" ? (["latin", "aksara"] as const) : [effectiveOutput]).map((k) =>
                     outputFileName(parsed.format, LOCALE[k], source.name),
                   ).join(" + ")}
                   {counts.todo > 0 && counts.done > 0 && ` · ${counts.todo} string memakai teks sumber`}
@@ -560,9 +600,9 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
                 )}
                 <div className="flex-1" />
                 <ToolButton
-                  title={output === "both" ? "Pilih Latin atau Aksara Sunda untuk menyalin" : "Salin isi file hasil"}
+                  title={effectiveOutput === "both" ? "Pilih Latin atau Aksara Sunda untuk menyalin" : "Salin isi file hasil"}
                   onClick={copy}
-                  disabled={!counts.done || output === "both" || running}
+                  disabled={!counts.done || effectiveOutput === "both" || running}
                   wide
                 >
                   <IconCopy />
@@ -576,7 +616,7 @@ export default function TranslatePage({ notify }: { notify: Notify }) {
                   accent
                 >
                   <IconSave />
-                  {output === "both" ? "Simpan 2 file" : "Simpan file"}
+                  {effectiveOutput === "both" ? "Simpan 2 file" : "Simpan file"}
                 </ToolButton>
               </div>
             )}
@@ -707,6 +747,7 @@ function SourcePicker({ onLoad, notify }: { onLoad: (src: Source) => void; notif
 
 function EntryTable(props: {
   entries: Entry[];
+  translit: boolean;
   rows: Rows;
   issues: Map<string, ReturnType<typeof checkPlaceholders>>;
   onEdit: (id: string, text: string) => void;
@@ -720,9 +761,11 @@ function EntryTable(props: {
         <thead className="sticky top-0 z-10 bg-card text-left text-xs font-semibold tracking-wide text-muted uppercase">
           <tr className="border-b border-line">
             <th className="w-[18%] px-5 py-2">Kunci</th>
-            <th className="w-[27%] px-3 py-2">Sumber</th>
-            <th className="w-[30%] px-3 py-2">Terjemahan</th>
-            <th className="w-[25%] px-3 py-2 pr-5">Aksara Sunda</th>
+            {!props.translit && <th className="w-[27%] px-3 py-2">Sumber</th>}
+            <th className={`${props.translit ? "w-[41%]" : "w-[30%]"} px-3 py-2`}>
+              {props.translit ? "Latin" : "Terjemahan"}
+            </th>
+            <th className={`${props.translit ? "w-[41%]" : "w-[25%]"} px-3 py-2 pr-5`}>Aksara Sunda</th>
           </tr>
         </thead>
         <tbody>
@@ -730,7 +773,8 @@ function EntryTable(props: {
             <EntryRow
               key={e.id}
               entry={e}
-              row={props.rows[e.id] ?? { state: "idle" }}
+              translit={props.translit}
+              row={props.rows[e.id] ?? (props.translit ? { state: "done", text: e.source } : { state: "idle" })}
               issue={props.issues.get(e.id) ?? null}
               onEdit={props.onEdit}
               disabled={props.disabled}
@@ -751,6 +795,7 @@ function EntryTable(props: {
 
 function EntryRow(props: {
   entry: Entry;
+  translit: boolean;
   row: Row;
   issue: ReturnType<typeof checkPlaceholders>;
   onEdit: (id: string, text: string) => void;
@@ -765,7 +810,7 @@ function EntryRow(props: {
       <td className="truncate px-5 py-2.5 font-mono text-xs text-muted" title={entry.key}>
         {entry.key}
       </td>
-      <td className="px-3 py-2.5 break-words whitespace-pre-wrap select-text">{entry.source}</td>
+      {!props.translit && <td className="px-3 py-2.5 break-words whitespace-pre-wrap select-text">{entry.source}</td>}
       <td className="px-3 py-2">
         {editing ? (
           <textarea
