@@ -20,8 +20,14 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+anthropic = { version = "0.3.0", features = ["schemars"] }
+keyring = "4.2.0"
+schemars = "1.2.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 tauri = { version = "2", features = ["image-png"] }
 tauri-plugin-clipboard-manager = "2"
+tauri-plugin-dialog = "2"
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
 [profile.release]
@@ -30,3 +36,7 @@ lto = true
 opt-level = 3
 panic = "abort"
 strip = true
+
+[dev-dependencies]
+anthropic = { version = "0.3.0", features = ["test-util", "schemars"] }
+tokio = { version = "1.54.2", features = ["macros", "rt"] }
